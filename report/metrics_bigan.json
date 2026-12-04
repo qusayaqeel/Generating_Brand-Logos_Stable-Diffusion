@@ -1,0 +1,10 @@
+{
+  "model_name": "BiGAN",
+  "num_real": 679,
+  "num_fake": 679,
+  "FID": 149.758,
+  "IS_mean": 3.4576,
+  "IS_std": 0.3533,
+  "KID_mean": 0.080072,
+  "KID_std": 0.006579
+}
