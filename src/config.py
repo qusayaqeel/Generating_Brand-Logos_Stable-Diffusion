@@ -25,7 +25,7 @@ DRIVE_PROJECT_DIR: Path = DRIVE_MOUNT_POINT / DRIVE_FOLDER_NAME
 
 # Optional: After Student A uploads processed_logos.zip to Google Drive and shares it,
 # paste the Google Drive File ID here so teammates can auto-download via gdown.
-GDRIVE_PROCESSED_ZIP_ID: str = os.environ.get("GDRIVE_PROCESSED_ZIP_ID", "")
+GDRIVE_PROCESSED_ZIP_ID: str = os.environ.get("GDRIVE_PROCESSED_ZIP_ID", "16ScJtyOqWbLOtY503_f_ybjjDeHNNS6R")
 
 # Dataset source on Hugging Face
 HF_DATASET_NAME: str = "iamkaikai/amazing_logos"

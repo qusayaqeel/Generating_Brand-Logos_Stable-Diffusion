@@ -1,0 +1,35 @@
+{
+  "source_dataset": "iamkaikai/amazing_logos",
+  "total_raw": 6866,
+  "total_cleaned": 6781,
+  "dropped": {
+    "duplicate_image": 85
+  },
+  "image_size": 256,
+  "splits": {
+    "train": 5424,
+    "val": 678,
+    "test": 679
+  },
+  "num_classes": 7,
+  "label_map": {
+    "abstract_other": 0,
+    "circle_round": 1,
+    "letter_monogram": 2,
+    "lines_waves": 3,
+    "nature_animal": 4,
+    "square_cube": 5,
+    "triangle_arrow": 6
+  },
+  "train_rgb_mean_0_1": [
+    0.7319,
+    0.7319,
+    0.7319
+  ],
+  "train_rgb_std_0_1": [
+    0.4365,
+    0.4365,
+    0.4365
+  ],
+  "gan_normalization": "[-1.0, 1.0] via Normalize(mean=[0.5]*3, std=[0.5]*3)"
+}
