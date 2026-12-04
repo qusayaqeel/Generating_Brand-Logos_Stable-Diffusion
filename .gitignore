@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Large Datasets (kept on Google Drive, NOT GitHub)
+data/raw/
+data/processed/
+*.zip
+*.tar
+*.tar.gz
+*.h5
+*.hdf5
+*.parquet
+
+# Model Checkpoints & Large Outputs (kept on Google Drive)
+checkpoints/
+outputs/
+logs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.onnx
+
+# Keep small metadata splits & final report figures
+!data/splits/
+!data/splits/*.csv
+!data/splits/*.json
+!report/figures/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
