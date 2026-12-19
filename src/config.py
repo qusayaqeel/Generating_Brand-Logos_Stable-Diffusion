@@ -7,8 +7,12 @@ import os
 import sys
 from pathlib import Path
 
-# Detect Google Colab environment
-IN_COLAB: bool = "google.colab" in sys.modules
+# Detect Google Colab environment (works both inside notebooks and `!python app.py` subprocesses)
+IN_COLAB: bool = (
+    "google.colab" in sys.modules
+    or "COLAB_RELEASE_TAG" in os.environ
+    or Path("/content/drive/MyDrive").exists()
+)
 
 # Repository root (works both locally and inside /content/<repo> on Colab)
 PROJECT_ROOT: Path = Path(__file__).resolve().parent.parent
