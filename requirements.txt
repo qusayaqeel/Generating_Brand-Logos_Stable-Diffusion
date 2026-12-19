@@ -26,3 +26,6 @@ diffusers>=0.27.0
 transformers>=4.38.0
 accelerate>=0.27.0
 peft>=0.9.0
+
+# Phase 3 Bonus GUI
+gradio>=4.0.0
