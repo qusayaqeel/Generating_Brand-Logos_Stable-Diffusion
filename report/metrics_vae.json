@@ -1,0 +1,10 @@
+{
+  "model_name": "VAE",
+  "num_real": 679,
+  "num_fake": 679,
+  "FID": 227.6514,
+  "IS_mean": 2.2443,
+  "IS_std": 0.1732,
+  "KID_mean": 0.167267,
+  "KID_std": 0.00757
+}

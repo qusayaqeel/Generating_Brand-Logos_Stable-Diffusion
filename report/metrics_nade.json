@@ -1,0 +1,10 @@
+{
+  "model_name": "NADE",
+  "num_real": 679,
+  "num_fake": 679,
+  "FID": 510.6939,
+  "IS_mean": 1.1053,
+  "IS_std": 0.0663,
+  "KID_mean": 0.740797,
+  "KID_std": 0.030957
+}

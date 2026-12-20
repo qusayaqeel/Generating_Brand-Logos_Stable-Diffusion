@@ -1,0 +1,10 @@
+{
+  "model_name": "DCGAN",
+  "num_real": 679,
+  "num_fake": 679,
+  "FID": 251.1043,
+  "IS_mean": 2.7847,
+  "IS_std": 0.2833,
+  "KID_mean": 0.208715,
+  "KID_std": 0.00967
+}

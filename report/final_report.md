@@ -6,10 +6,10 @@
 ---
 
 ## 1. Abstract
-*(To be finalized after Student C and Student D complete Models 2 and 3. Summarize the goal of generating high-quality brand logos, the three generative models compared, the three XAI techniques applied, the evaluation metrics used, and the best-performing model.)*
+We trained and compared seven logo generation approaches: PixelCNN, NADE, VAE, cGAN, BiGAN, DCGAN, and Stable Diffusion with LoRA. Six have completed test-set metrics; the LoRA adapter's full 679-image evaluation remains outstanding. On the shared 679-logo test set, BiGAN has the lowest measured FID (149.7580) and KID (0.080072). At least five distinct interpretation methods are implemented, including Grad-CAM, latent analysis, prompt ablation, occlusion sensitivity, and Integrated Gradients. The small autoregressive baselines use 16×16 binary images, so their scores need a resolution-aware interpretation.
 
 ## 2. Introduction & Problem Statement
-Generating professional brand logos is a challenging domain for deep generative models: unlike natural photographs, minimalist logos require crisp geometric boundaries, high foreground–background contrast, visual balance, and adherence to semantic or categorical design constraints. Inspired by the Stanford CS236 project *Generating High-Quality Brand Logos using Stable Diffusion* (Dass et al., 2023), this study implements, evaluates, and explains three distinct generative model families on a unified brand logo dataset.
+Generating professional brand logos is a challenging domain for deep generative models: unlike natural photographs, minimalist logos require crisp geometric boundaries, high foreground–background contrast, visual balance, and adherence to semantic or categorical design constraints. Inspired by the Stanford CS236 project *Generating High-Quality Brand Logos using Stable Diffusion* (Dass et al., 2023), this study implements and explains seven generative approaches on a unified brand logo dataset.
 
 ---
 
@@ -54,13 +54,13 @@ Generating professional brand logos is a challenging domain for deep generative 
 
 ## 5. Quantitative Evaluation & Model Comparison
 
-Completed Phase 2 models have been evaluated on **`679` held-out test logos** (`data/splits/test.csv`) using the shared `src/metrics.py` pipeline. The remaining model results are pending actual Colab runs:
+Six models have been evaluated on **679 held-out test logos** (`data/splits/test.csv`) with the shared `src/metrics.py` pipeline. The four Phase 3 baselines were trained and evaluated on a Colab T4 GPU. The LoRA adapter's full test-set evaluation is pending.
 
 | Model | FID (↓ lower is better) | Inception Score (↑ higher is better) | KID (↓ lower is better) | Training Time (Colab T4) |
 | :--- | :---: | :---: | :---: | :---: |
 | **Model 1: Conditional GAN (cGAN)** | `223.2598` | `3.1114 ± 0.2319` | `0.129315 ± 0.008776` | `19.19 min` |
 | **Model 2: BiGAN** | `149.7580` | `3.4576 ± 0.3533` | `0.080072 ± 0.006579` | Not recorded |
-| **Model 3: Stable Diffusion (LoRA)** | TBD | TBD | TBD | TBD |
+| **Model 3: Stable Diffusion (LoRA)** | Pending | Pending | Pending | 300 training steps recorded |
 
 ---
 
@@ -73,15 +73,22 @@ at 256×256 and is resized to 64×64 for the shared metric calculation. These re
 and conditioning differences limit direct quality comparisons and must be considered
 alongside FID, IS, KID, and sample grids.
 
+The four new baselines use the same training/test split and metric implementation:
+
+- **PixelCNN:** Two masked convolution layers learn the conditional distribution of 16×16 foreground pixels with binary cross entropy for 15 epochs. An input-gradient map attributes a center-pixel prediction to earlier pixels.
+- **NADE:** A 128-unit hidden state estimates each of the 256 binary pixels from preceding pixels. It trains with binary cross entropy for 15 epochs. Pixel perturbation measures how changing an earlier pixel affects a later prediction.
+- **VAE:** A convolutional encoder and decoder use a 64-dimensional latent vector at 64×64 RGB resolution. It trains for 30 epochs with mean squared reconstruction loss plus `0.01 × KL`. Integrated Gradients attributes an encoder latent coordinate to input pixels.
+- **DCGAN:** A newly trained unconditional image discriminator is paired with the project's existing generator architecture using fresh weights. It trains for 50 epochs at 64×64 RGB resolution. A latent interpolation illustrates how generated images change between noise vectors.
+
 | Model | FID ↓ | IS ↑ | KID ↓ | XAI |
 | :--- | :---: | :---: | :---: | :--- |
-| PixelCNN | Pending Colab run | Pending | Pending | Input gradient |
-| NADE | Pending Colab run | Pending | Pending | Pixel perturbation |
-| VAE | Pending Colab run | Pending | Pending | Integrated Gradients |
+| PixelCNN | `291.5653` | `1.6257 ± 0.0758` | `0.313894 ± 0.020996` | Input gradient |
+| NADE | `510.6939` | `1.1053 ± 0.0663` | `0.740797 ± 0.030957` | Pixel perturbation |
+| VAE | `227.6514` | `2.2443 ± 0.1732` | `0.167267 ± 0.007570` | Integrated Gradients |
 | cGAN | `223.2598` | `3.1114 ± 0.2319` | `0.129315 ± 0.008776` | Grad-CAM |
 | BiGAN | `149.7580` | `3.4576 ± 0.3533` | `0.080072 ± 0.006579` | Encoder latent analysis |
-| DCGAN | Pending Colab run | Pending | Pending | Latent interpolation |
-| Stable Diffusion + LoRA | Pending Colab run | Pending | Pending | Prompt ablation |
+| DCGAN | `251.1043` | `2.7847 ± 0.2833` | `0.208715 ± 0.009670` | Latent interpolation |
+| Stable Diffusion + LoRA | Pending adapter evaluation | Pending | Pending | Prompt ablation |
 
 **Bonus work already completed:** The RL latent policy was trained for 250 episodes
 and evaluated on 679 test logos. Its recorded FID is `207.1061` and KID is
@@ -91,7 +98,10 @@ to run locally or through a mounted Drive in Colab. Occlusion sensitivity on the
 discriminator is a fifth distinct XAI method and has a saved figure.
 
 ## 7. Discussion & Conclusion
-The completed BiGAN run improves the recorded cGAN FID and KID, but its encoder does not reliably reconstruct a source logo or isolate the supplied categories. The final seven-model ranking requires the pending Colab evaluations; no values have been estimated for those models. The test set and metric implementation are shared, but the low-resolution binary baselines and diffusion sampling settings are important limitations of a direct numerical ranking.
+
+BiGAN has the lowest FID and KID of the six evaluated models. Its encoder still does not reliably reconstruct source logos or separate the seven categories. VAE is the strongest of the four new baselines by FID (227.6514); DCGAN has a higher Inception Score (2.7847) but worse FID (251.1043). PixelCNN and NADE are particularly limited by 16×16 binary training and nearest-neighbor upscaling; their weak image metrics should not be read as a comparison of equal image capacity. The original diffusion notebook records LoRA training and a prompt-ablation experiment, but its full test-set metrics are unavailable. The team's adapter ZIP is needed to run `notebooks/10_finish_diffusion.ipynb` and complete the seven-model numerical comparison.
+
+The four new notebook runs used the immutable Colab source revision `f5663a8` on a T4 GPU, with 679 real and 679 generated images each. Their JSON values were transcribed from completed Colab output. The browser downloads of checkpoints and figures could not be verified locally, so these artifacts are not yet included in the repository. They should not be treated as submitted evidence until retrieved from Colab or regenerated.
 
 ## 8. References
 1. Dass, M., Rushton, P., & Deng, M. (2023). *Generating High-Quality Brand Logos using Stable Diffusion*. Stanford CS236.
