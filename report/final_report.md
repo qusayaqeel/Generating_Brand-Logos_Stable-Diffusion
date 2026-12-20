@@ -82,7 +82,7 @@ The four new baselines use the same training/test split and metric implementatio
 
 | Model | FID ↓ | IS ↑ | KID ↓ | XAI |
 | :--- | :---: | :---: | :---: | :--- |
-| PixelCNN | `291.5653` | `1.6257 ± 0.0758` | `0.313894 ± 0.020996` | Input gradient |
+| PixelCNN | `291.7271` | `1.6511 ± 0.0983` | `0.312973 ± 0.021361` | Input gradient |
 | NADE | `510.6939` | `1.1053 ± 0.0663` | `0.740797 ± 0.030957` | Pixel perturbation |
 | VAE | `227.6514` | `2.2443 ± 0.1732` | `0.167267 ± 0.007570` | Integrated Gradients |
 | cGAN | `223.2598` | `3.1114 ± 0.2319` | `0.129315 ± 0.008776` | Grad-CAM |
@@ -101,7 +101,7 @@ discriminator is a fifth distinct XAI method and has a saved figure.
 
 The new 150-step Stable Diffusion LoRA run has the lowest FID and KID of the seven evaluated models. Its prompt-ablation figure shows that changing words changes the generated geometry, but the intended lion is not clearly recognizable: the images contain repeated black-and-white fragments. A good FID therefore does not establish useful logo semantics. BiGAN's encoder does not reliably reconstruct source logos or separate the seven categories. VAE is the strongest of the four new baselines by FID (227.6514), although its samples are visibly blurred. DCGAN has a higher Inception Score (2.7847) but worse FID (251.1043); its samples have sharper shapes with visible noise. PixelCNN and NADE are particularly limited by 16×16 binary training and nearest-neighbor upscaling. The original team adapter remains unavailable, so its results cannot be substituted for the newly trained adapter. Its 300-step training record and the new 150-step run should be described separately.
 
-The four new baseline notebook runs used Colab source revision `f5663a8`; the LoRA run used revision `b43ab19`. Each metric used 679 real and 679 generated images. VAE, DCGAN, and the new LoRA checkpoints were retrieved locally. Their saved XAI figures are in `report/figures/`. PixelCNN and NADE checkpoints/figures still need verified local copies.
+The four new baseline notebooks used Colab source revision `f5663a8`; the LoRA run used revision `b43ab19`. Each metric used 679 real and 679 generated images. PixelCNN was rerun to retrieve its checkpoint and figure; its slightly different rerun metrics are the values shown above. PixelCNN, VAE, DCGAN, and the new LoRA checkpoints were retrieved locally, with saved XAI figures in `report/figures/`. The NADE checkpoint and figures were not retrieved; its recorded Colab metrics remain in the table.
 
 ## 8. References
 1. Dass, M., Rushton, P., & Deng, M. (2023). *Generating High-Quality Brand Logos using Stable Diffusion*. Stanford CS236.

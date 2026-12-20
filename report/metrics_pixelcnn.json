@@ -2,9 +2,9 @@
   "model_name": "PixelCNN",
   "num_real": 679,
   "num_fake": 679,
-  "FID": 291.5653,
-  "IS_mean": 1.6257,
-  "IS_std": 0.0758,
-  "KID_mean": 0.313894,
-  "KID_std": 0.020996
+  "FID": 291.7271,
+  "IS_mean": 1.6511,
+  "IS_std": 0.0983,
+  "KID_mean": 0.312973,
+  "KID_std": 0.021361
 }
