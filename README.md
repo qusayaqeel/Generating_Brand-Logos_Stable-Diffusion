@@ -56,6 +56,8 @@ See [PHASE3_RUN.md](PHASE3_RUN.md) for the short run order and where outputs are
 
 ## 3. Quick Start Guide for Teammates (Student B, C, D) on Google Colab
 
+This section documents the older Phase 2 notebooks. For notebooks `06`–`10`, follow [PHASE3_RUN.md](PHASE3_RUN.md); their setup cells use Colab temporary storage and do not mount Google Drive.
+
 Because local machines cannot train deep generative models efficiently, **all training runs on Google Colab (T4 GPU)** while code is version-controlled on **GitHub**.
 
 ### Step 1: Open Your Notebook in Colab
