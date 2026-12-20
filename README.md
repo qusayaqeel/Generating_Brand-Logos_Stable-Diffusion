@@ -7,16 +7,18 @@
 
 ## 1. Project Overview
 
-This project builds, compares, and interprets **three distinct Generative Models** for **brand logo synthesis**, integrates **three Explainable AI (XAI)** techniques, and evaluates all models fairly on the exact same test set using standardized metrics (**FID**, **Inception Score**, and **KID**).
+Phase 2 built three logo generators: cGAN, BiGAN, and Stable Diffusion + LoRA. The team's latest Phase 3 scope is seven models in total: Autoregressive PixelCNN, NADE, VAE, three GAN types (cGAN, BiGAN, DCGAN), and Diffusion. At least five distinct XAI methods are applied across them. All quantitative comparisons use the held-out test logos and the shared FID, Inception Score, and KID implementation; see each notebook for its image resolution and sampling details.
 
-### Team Roles & Deliverables
+See [PHASE3_RUN.md](PHASE3_RUN.md) for the short run order and where outputs are saved.
+
+### Phase 2 Team Roles & Deliverables
 
 | Role | Responsibility | Model & XAI Technique | Notebook |
 | :--- | :--- | :--- | :--- |
 | **Student A** | Dataset Preparation, Cleaning, Preprocessing, Splits & Final Report Assembly | Unified Dataset & Evaluation Pipeline | `notebooks/01_data_preparation.ipynb` ✅ |
 | **Student B** | Generative Model 1 + XAI 1 | **Conditional GAN (cGAN)** + **Grad-CAM on Discriminator** | `notebooks/02_model1_cgan_xai.ipynb` |
 | **Student C** | Generative Model 2 + XAI 2 | **BiGAN (GAN with Encoder)** + **Latent Space Walk & t-SNE/UMAP** | `notebooks/03_model2_bigan_xai.ipynb` |
-| **Student D** | Generative Model 3 + XAI 3 | **Stable Diffusion + LoRA** + **Cross-Attention Maps** | `notebooks/04_model3_sd_lora_xai.ipynb` |
+| **Student D** | Generative Model 3 + XAI 3 | **Stable Diffusion + LoRA** + **Prompt Ablation** | `notebooks/03_model3_LoRA_xai.ipynb` |
 
 ---
 
@@ -141,7 +143,13 @@ Generating_Brand-Logos_Stable-Diffusion/
 │   ├── 01_data_preparation.ipynb     # Student A: EDA, cleaning, labeling, splitting, exporting
 │   ├── 02_model1_cgan_xai.ipynb      # Student B: Conditional GAN + XAI 1
 │   ├── 03_model2_bigan_xai.ipynb     # Student C: BiGAN + XAI 2
-│   └── 04_model3_sd_lora_xai.ipynb   # Student D: Stable Diffusion LoRA + XAI 3
+│   ├── 03_model3_LoRA_xai.ipynb   # Student D: Stable Diffusion LoRA
+│   ├── 05_phase3_rl_and_xai5.ipynb # Existing RL bonus and occlusion XAI
+│   ├── 06_autoregressive_pixelcnn.ipynb # Autoregressive baseline
+│   ├── 07_nade.ipynb              # NADE baseline
+│   ├── 08_vae.ipynb               # VAE baseline
+│   ├── 09_dcgan.ipynb             # Third GAN type
+│   └── 10_finish_diffusion.ipynb # Finish LoRA evaluation
 └── report/
     ├── figures/                      # Report plots, generated grids, and XAI visualizations
     └── final_report.md               # Formal academic report combining all team findings

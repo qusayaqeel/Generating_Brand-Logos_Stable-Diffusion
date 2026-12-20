@@ -43,31 +43,57 @@ Generating professional brand logos is a challenging domain for deep generative 
   - **Counterfactual Class Attribution:** Feeding real logos with a mismatched wrong class yielded `mean D(real, wrong_class) = 0.888` vs. `mean D(real, correct_class) = 0.801`, with nearly identical Grad-CAM maps. This XAI experiment directly reveals a key architectural insight: **input-channel concatenation conditioning is weak in the Discriminator**, causing `D` to rely primarily on edge sharpness/realism rather than strict class–shape consistency—motivating stronger conditioning mechanisms (such as Projection Discriminators or Text-Conditioned Diffusion).
 
 ### 4.2 Model 2: BiGAN (GAN with Encoder) + XAI 2 (Student C)
-- **Architecture & Training:** *(To be filled by Student C)*
-- **XAI Technique 2 (Latent Space Walk & t-SNE/UMAP):** *(To be filled by Student C)*
+- **Architecture & Training:** Unconditional BiGAN with a 128-dimensional latent vector, 64×64 RGB generation, an encoder, and a joint image–latent discriminator. Trained for 100 epochs on the shared training set (batch size 64, Adam learning rate `2e-4`).
+- **XAI Technique 2 — Encoder latent analysis:** t-SNE visualized the 679 encoded test logos. The silhouette score on standardized 128-dimensional encodings was `-0.0528`, showing weak separation of the seven geometric categories. Moving a circle logo's encoding toward the square-class centroid changed the generated shape but did not reliably create a square; the original logo was not faithfully reconstructed at zero shift. See `figures/bigan_xai_tsne.png` and `figures/bigan_xai_concept_direction.png`.
 
 ### 4.3 Model 3: Stable Diffusion + LoRA + XAI 3 (Student D)
-- **Architecture & Training:** *(To be filled by Student D)*
-- **XAI Technique 3 (Cross-Attention Maps):** *(To be filled by Student D)*
+- **Architecture & Training:** Stable Diffusion 1.5 with a trained UNet LoRA adapter (300 recorded training steps). The notebook contains baseline and LoRA visual comparisons.
+- **XAI Technique 3 — Prompt ablation:** Fixed-seed variants omit color, geometry, or subject words to show which concepts influence the output. The original notebook executed this experiment; `notebooks/10_finish_diffusion.ipynb` saves a compact report figure. Cross-attention and full FID cells in the original notebook do not have completed saved outputs and are not treated as completed evidence.
 
 ---
 
 ## 5. Quantitative Evaluation & Model Comparison
 
-All models are evaluated on the exact same **`679` held-out test logos** (`data/splits/test.csv`) using the shared `src/metrics.py` pipeline:
+Completed Phase 2 models have been evaluated on **`679` held-out test logos** (`data/splits/test.csv`) using the shared `src/metrics.py` pipeline. The remaining model results are pending actual Colab runs:
 
 | Model | FID (↓ lower is better) | Inception Score (↑ higher is better) | KID (↓ lower is better) | Training Time (Colab T4) |
 | :--- | :---: | :---: | :---: | :---: |
 | **Model 1: Conditional GAN (cGAN)** | `223.2598` | `3.1114 ± 0.2319` | `0.129315 ± 0.008776` | `19.19 min` |
-| **Model 2: BiGAN** | TBD | TBD | TBD | TBD |
+| **Model 2: BiGAN** | `149.7580` | `3.4576 ± 0.3533` | `0.080072 ± 0.006579` | Not recorded |
 | **Model 3: Stable Diffusion (LoRA)** | TBD | TBD | TBD | TBD |
 
 ---
 
-## 6. Discussion & Conclusion
-*(To be completed by Student A once Models 2 and 3 results are integrated. Compare visual fidelity, mode collapse under class imbalance, controllability, XAI insights, and identify the best-performing model.)*
+## 6. Phase 3: expanded model coverage
 
-## 7. References
+The team's latest scope is seven models: PixelCNN (autoregressive), NADE, VAE, cGAN,
+BiGAN, DCGAN, and Stable Diffusion + LoRA. The first two use 16×16 binary logos for
+tractable sequential sampling; VAE and all GANs use 64×64 RGB logos. Diffusion samples
+at 256×256 and is resized to 64×64 for the shared metric calculation. These resolution
+and conditioning differences limit direct quality comparisons and must be considered
+alongside FID, IS, KID, and sample grids.
+
+| Model | FID ↓ | IS ↑ | KID ↓ | XAI |
+| :--- | :---: | :---: | :---: | :--- |
+| PixelCNN | Pending Colab run | Pending | Pending | Input gradient |
+| NADE | Pending Colab run | Pending | Pending | Pixel perturbation |
+| VAE | Pending Colab run | Pending | Pending | Integrated Gradients |
+| cGAN | `223.2598` | `3.1114 ± 0.2319` | `0.129315 ± 0.008776` | Grad-CAM |
+| BiGAN | `149.7580` | `3.4576 ± 0.3533` | `0.080072 ± 0.006579` | Encoder latent analysis |
+| DCGAN | Pending Colab run | Pending | Pending | Latent interpolation |
+| Stable Diffusion + LoRA | Pending Colab run | Pending | Pending | Prompt ablation |
+
+**Bonus work already completed:** The RL latent policy was trained for 250 episodes
+and evaluated on 679 test logos. Its recorded FID is `207.1061` and KID is
+`0.102627 ± 0.005691`. It is an optimization of cGAN sampling, not an eighth model.
+The Gradio interface is implemented in `app.py`; it needs the team's saved checkpoints
+to run locally or through a mounted Drive in Colab. Occlusion sensitivity on the cGAN
+discriminator is a fifth distinct XAI method and has a saved figure.
+
+## 7. Discussion & Conclusion
+The completed BiGAN run improves the recorded cGAN FID and KID, but its encoder does not reliably reconstruct a source logo or isolate the supplied categories. The final seven-model ranking requires the pending Colab evaluations; no values have been estimated for those models. The test set and metric implementation are shared, but the low-resolution binary baselines and diffusion sampling settings are important limitations of a direct numerical ranking.
+
+## 8. References
 1. Dass, M., Rushton, P., & Deng, M. (2023). *Generating High-Quality Brand Logos using Stable Diffusion*. Stanford CS236.
 2. Mirza, M., & Osindero, S. (2014). *Conditional Generative Adversarial Nets*.
 3. Donahue, J., Krähenbühl, P., & Darrell, T. (2016). *Adversarial Feature Learning (BiGAN)*.
