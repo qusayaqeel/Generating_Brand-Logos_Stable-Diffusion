@@ -1,41 +1,25 @@
 # Phase 3: simple run order
 
-The team's existing cGAN, BiGAN, RL policy, and Gradio app remain in place. The five new
-notebooks cover the four missing model types and finish the trained LoRA adapter's evaluation.
+The team already completed cGAN, BiGAN, an RL policy, and a Gradio interface. The new notebooks cover PixelCNN, NADE, VAE, and DCGAN. The diffusion notebook finishes evaluation of the team's existing LoRA adapter.
 
-## Run in Google Colab
+## Run on Google Colab T4
 
-1. Push the `phase3-completion` branch to GitHub. Each new notebook clones that branch.
-2. Open `06_autoregressive_pixelcnn.ipynb`, `07_nade.ipynb`, `08_vae.ipynb`, and
-   `09_dcgan.ipynb` one at a time. Select a GPU runtime and run all cells in order.
-3. Open `10_finish_diffusion.ipynb` on the Google account that has
-   `MyDrive/GAN_Logo_Project/checkpoints/sd15_lora/final`. It loads the adapter already trained
-   by the team; it does not retrain diffusion. Its 679-image generation can be resumed after a
-   Colab disconnect because each image is saved on Drive.
-4. Copy each `metrics_*.json` and the small PNG figures from
-   `MyDrive/GAN_Logo_Project/results/` into `report/` and `report/figures/`. Keep `.pt` weights
-   and the 679 diffusion sample PNGs on Drive.
-5. Fill the pending metric values and qualitative observations in `report/final_report.md`.
+1. Open notebooks `06_autoregressive_pixelcnn.ipynb` through `09_dcgan.ipynb` from the `phase3-completion` branch, one at a time. Select **T4 GPU** and run all cells.
+2. Each notebook downloads the processed dataset into Colab's temporary storage. It saves the checkpoint, metric JSON, and XAI figure under `/content/logo_project/`. The last cell downloads a ZIP to your laptop. Keep that ZIP before closing the runtime.
+3. To finish diffusion, get a ZIP of the team's trained `sd15_lora/final` adapter. Open `10_finish_diffusion.ipynb` on T4, upload the adapter ZIP when the notebook asks, and run the remaining cells. Its last cell downloads the metrics and figure. Generating 679 images may take a long time and Colab storage is temporary.
+4. Put the metric JSON files and selected XAI figures into the report. Fill only measured values in `report/final_report.md`.
 
-PixelCNN and NADE model 16×16 binary logos for short training and enlarge them to 64×64
-for the shared metrics. VAE and DCGAN train directly at 64×64. Diffusion generates at 256×256
-with 10 inference steps and is resized to 64×64 for the shared metrics. These choices should
-be reported when comparing visual detail or FID values.
+PixelCNN and NADE train on 16×16 black and white logos enlarged to 64×64 for evaluation. VAE and DCGAN use 64×64 RGB. Diffusion generates at 256×256 and is resized to 64×64. State these differences when comparing image detail and metrics.
 
 ## XAI methods
 
-1. cGAN: discriminator Grad-CAM (already completed).
-2. BiGAN: encoder latent-space visualization and concept direction (already completed).
-3. Diffusion: prompt ablation (`10_finish_diffusion.ipynb`).
-4. RL/cGAN: occlusion sensitivity (already completed).
-5. VAE: Integrated Gradients on an encoder latent coordinate.
-
-The new autoregressive and NADE notebooks also include input-gradient and pixel-perturbation
-explanations; DCGAN includes a latent interpolation. Every one of the seven model notebooks
-therefore has an interpretability experiment.
+- cGAN: discriminator Grad-CAM (team's existing notebook).
+- BiGAN: encoder latent visualization and concept direction (existing notebook).
+- Diffusion: prompt ablation (original notebook; new notebook saves a figure).
+- RL/cGAN: occlusion sensitivity (executed in existing notebook).
+- VAE: Integrated Gradients on an encoder coordinate (new notebook).
+- PixelCNN: input gradient; NADE: pixel perturbation; DCGAN: latent interpolation (new notebooks).
 
 ## Bonus status
 
-The RL notebook has an executed training run, saved policy, evaluation, and occlusion figure.
-The Gradio interface is implemented in `app.py`. A local run needs the team's cGAN/RL
-checkpoints in the configured checkpoints folder; in Colab those paths point to mounted Drive.
+The RL notebook has an executed policy training run and evaluation. The Gradio interface is implemented in `app.py`. The interface needs the team's cGAN/RL checkpoints to launch and was not run locally during this review.
