@@ -1,0 +1,17 @@
+{
+  "model_name": "cGAN_RL",
+  "num_real": 679,
+  "num_fake": 679,
+  "FID": 207.1061,
+  "IS_mean": 2.9107,
+  "IS_std": 0.2134,
+  "KID_mean": 0.102627,
+  "KID_std": 0.005691,
+  "mean_reward_before_rl": 0.2612,
+  "mean_reward_after_rl": 0.3327,
+  "mean_disc_before_rl": 0.1038,
+  "mean_disc_after_rl": 0.1946,
+  "mean_clip_before_rl": 0.2002,
+  "mean_clip_after_rl": 0.2185,
+  "rl_train_minutes": 0.53
+}

@@ -1,0 +1,11 @@
+{
+  "model_name": "cGAN",
+  "num_real": 679,
+  "num_fake": 679,
+  "FID": 223.2598,
+  "IS_mean": 3.1114,
+  "IS_std": 0.2319,
+  "KID_mean": 0.129315,
+  "KID_std": 0.008776,
+  "training_minutes": 19.19
+}

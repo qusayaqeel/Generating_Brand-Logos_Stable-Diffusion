@@ -1,7 +1,14 @@
 # Generating High-Quality Brand Logos using Generative Models
 
 **Course:** Generative Adversarial Networks  
-**Team Members:** Student A, Student B, Student C, Student D  
+**Team Members:**
+
+| Name | Student ID |
+| :--- | :--- |
+| Marwan Ali Mohamed Bebars | 20230384 |
+| Qusay Mohamed Mahmoud Aqeel (قصي محمد محمود عقيل) | 20230722 |
+| Moaaz Mohamed Soliman | 20230410 |
+| Zeyad Mohamed Arafat | 20230161 |
 
 ---
 
@@ -93,15 +100,33 @@ The four new baselines use the same training/test split and metric implementatio
 **Bonus work already completed:** The RL latent policy was trained for 250 episodes
 and evaluated on 679 test logos. Its recorded FID is `207.1061` and KID is
 `0.102627 ± 0.005691`. It is an optimization of cGAN sampling, not an eighth model.
-The Gradio interface is implemented in `app.py`; it needs the team's saved checkpoints
-to run locally or through a mounted Drive in Colab. Occlusion sensitivity on the cGAN
-discriminator is a fifth distinct XAI method and has a saved figure.
+The Gradio interface in `app.py` generates logos with the four baselines whose weights
+are included in the submission package: PixelCNN, NADE, VAE, and DCGAN. The original
+cGAN and RL policy checkpoints were not available locally or in the accessible Drive,
+so the interface shows the recorded RL results and figures without claiming live RL
+generation. Occlusion sensitivity on the cGAN discriminator is a fifth distinct XAI
+method and has a saved figure.
 
 ## 7. Discussion & Conclusion
 
 The new 150-step Stable Diffusion LoRA run has the lowest FID and KID of the seven evaluated models. Its prompt-ablation figure shows that changing words changes the generated geometry, but the intended lion is not clearly recognizable: the images contain repeated black-and-white fragments. A good FID therefore does not establish useful logo semantics. BiGAN's encoder does not reliably reconstruct source logos or separate the seven categories. VAE is the strongest of the four new baselines by FID (227.6514), although its samples are visibly blurred. DCGAN has a higher Inception Score (2.7847) but worse FID (251.1043); its samples have sharper shapes with visible noise. PixelCNN and NADE are particularly limited by 16×16 binary training and nearest-neighbor upscaling. The original team adapter remains unavailable, so its results cannot be substituted for the newly trained adapter. Its 300-step training record and the new 150-step run should be described separately.
 
 The four new baseline notebooks used Colab source revision `f5663a8`; the LoRA run used revision `b43ab19`. Each metric used 679 real and 679 generated images. PixelCNN was rerun to retrieve its checkpoint and figure; its slightly different rerun metrics are the values shown above. PixelCNN, NADE, VAE, DCGAN, and the new LoRA checkpoints were retrieved locally, with saved sample and XAI figures in `report/figures/`. NADE was rerun to retrieve its files; its metrics matched the original run exactly.
+
+### Selected experimental figures
+
+The saved figures give qualitative evidence alongside the metrics. PixelCNN and NADE
+samples show the loss of detail caused by their 16×16 binary resolution. The RL figure
+comes from the team's completed bonus experiment; its checkpoint was not included in
+the local submission package.
+
+![DCGAN generated logo samples](figures/dcgan_samples.png)
+
+![NADE pixel perturbation](figures/nade_xai_perturbation.png)
+
+![Stable Diffusion prompt ablation](figures/diffusion_xai_prompt_ablation.png)
+
+![RL before and after comparison](figures/rl_before_after_comparison.png)
 
 ## 8. References
 1. Dass, M., Rushton, P., & Deng, M. (2023). *Generating High-Quality Brand Logos using Stable Diffusion*. Stanford CS236.
