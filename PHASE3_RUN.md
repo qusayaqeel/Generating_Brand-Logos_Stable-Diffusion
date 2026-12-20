@@ -1,6 +1,6 @@
 # Phase 3: simple run order
 
-The team already completed cGAN, BiGAN, an RL policy, and a Gradio interface. The new notebooks cover PixelCNN, NADE, VAE, and DCGAN. The diffusion notebook finishes evaluation of the team's existing LoRA adapter.
+The team completed cGAN, BiGAN, and the RL experiment. The new notebooks cover PixelCNN, NADE, VAE, and DCGAN. Because the team's original LoRA adapter was unavailable, the diffusion notebook trained and evaluated a separate 150-step adapter. All seven model evaluations are recorded in `report/final_report.md`. See `SUBMISSION_README.md` for the packaged GUI.
 
 ## Run on Google Colab T4
 
@@ -22,4 +22,4 @@ PixelCNN and NADE train on 16×16 black and white logos enlarged to 64×64 for e
 
 ## Bonus status
 
-The RL notebook has an executed policy training run and evaluation. The Gradio interface is implemented in `app.py`. The interface needs the team's cGAN/RL checkpoints to launch and was not run locally during this review.
+The RL notebook has an executed policy training run and evaluation. Its weights were not available in the accessible Drive, so the submission includes the saved RL metrics and figures. The simpler Gradio interface in `app.py` loads the four packaged baseline checkpoints. It was tested on Colab with the NADE checkpoint: one image was generated and the interface built successfully.

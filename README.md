@@ -1,5 +1,7 @@
 # Generating High-Quality Brand Logos using Generative Models
 
+For the final ZIP contents and the working GUI, start with [SUBMISSION_README.md](SUBMISSION_README.md).
+
 **Course:** Generative Adversarial Networks  
 **Inspiration:** Stanford CS236 — *Generating High-Quality Brand Logos using Stable Diffusion* (Megan Dass, Pete Rushton, Myra Deng)
 
