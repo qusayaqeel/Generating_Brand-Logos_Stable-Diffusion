@@ -6,7 +6,7 @@
 ---
 
 ## 1. Abstract
-We trained and compared seven logo generation approaches: PixelCNN, NADE, VAE, cGAN, BiGAN, DCGAN, and Stable Diffusion with LoRA. Six have completed test-set metrics; the LoRA adapter's full 679-image evaluation remains outstanding. On the shared 679-logo test set, BiGAN has the lowest measured FID (149.7580) and KID (0.080072). At least five distinct interpretation methods are implemented, including Grad-CAM, latent analysis, prompt ablation, occlusion sensitivity, and Integrated Gradients. The small autoregressive baselines use 16×16 binary images, so their scores need a resolution-aware interpretation.
+We trained and compared seven logo generation approaches: PixelCNN, NADE, VAE, cGAN, BiGAN, DCGAN, and Stable Diffusion with LoRA. All seven have completed test-set metrics. Because the team's 300-step LoRA adapter was unavailable, we trained a separate 150-step adapter on Colab T4. On the shared 679-logo test set, this Stable Diffusion run has the lowest FID (133.2947) and KID (0.063361). At least five distinct interpretation methods are implemented, including Grad-CAM, latent analysis, prompt ablation, occlusion sensitivity, and Integrated Gradients. The small autoregressive baselines use 16×16 binary images, so their scores need a resolution-aware interpretation.
 
 ## 2. Introduction & Problem Statement
 Generating professional brand logos is a challenging domain for deep generative models: unlike natural photographs, minimalist logos require crisp geometric boundaries, high foreground–background contrast, visual balance, and adherence to semantic or categorical design constraints. Inspired by the Stanford CS236 project *Generating High-Quality Brand Logos using Stable Diffusion* (Dass et al., 2023), this study implements and explains seven generative approaches on a unified brand logo dataset.
@@ -47,20 +47,20 @@ Generating professional brand logos is a challenging domain for deep generative 
 - **XAI Technique 2 — Encoder latent analysis:** t-SNE visualized the 679 encoded test logos. The silhouette score on standardized 128-dimensional encodings was `-0.0528`, showing weak separation of the seven geometric categories. Moving a circle logo's encoding toward the square-class centroid changed the generated shape but did not reliably create a square; the original logo was not faithfully reconstructed at zero shift. See `figures/bigan_xai_tsne.png` and `figures/bigan_xai_concept_direction.png`.
 
 ### 4.3 Model 3: Stable Diffusion + LoRA + XAI 3 (Student D)
-- **Architecture & Training:** Stable Diffusion 1.5 with a trained UNet LoRA adapter (300 recorded training steps). The notebook contains baseline and LoRA visual comparisons.
-- **XAI Technique 3 — Prompt ablation:** Fixed-seed variants omit color, geometry, or subject words to show which concepts influence the output. The original notebook executed this experiment; `notebooks/10_finish_diffusion.ipynb` saves a compact report figure. Cross-attention and full FID cells in the original notebook do not have completed saved outputs and are not treated as completed evidence.
+- **Architecture & Training:** The original notebook records 300 UNet LoRA training steps, but its saved adapter was unavailable. We trained a separate rank-8 attention LoRA for 150 optimizer steps on 256×256 training logos (batch size 1, learning rate `1e-4`) on Colab T4. The measured results below belong to this new adapter, not the original 300-step run. Generation uses 10 DDIM steps at 256×256, resized to 64×64 for the shared metric pipeline.
+- **XAI Technique 3 — Prompt ablation:** Fixed-seed variants omit color, geometry, or subject words to show which concepts influence the output. The original notebook executed this experiment; the new adapter's figure is `figures/diffusion_xai_prompt_ablation.png`. The original notebook’s cross-attention and full FID cells do not have completed saved outputs and are not treated as evidence for this run.
 
 ---
 
 ## 5. Quantitative Evaluation & Model Comparison
 
-Six models have been evaluated on **679 held-out test logos** (`data/splits/test.csv`) with the shared `src/metrics.py` pipeline. The four Phase 3 baselines were trained and evaluated on a Colab T4 GPU. The LoRA adapter's full test-set evaluation is pending.
+All seven models have been evaluated on **679 held-out test logos** (`data/splits/test.csv`) with the shared `src/metrics.py` pipeline. The four Phase 3 baselines and the new LoRA adapter were trained and evaluated on Colab T4.
 
 | Model | FID (↓ lower is better) | Inception Score (↑ higher is better) | KID (↓ lower is better) | Training Time (Colab T4) |
 | :--- | :---: | :---: | :---: | :---: |
 | **Model 1: Conditional GAN (cGAN)** | `223.2598` | `3.1114 ± 0.2319` | `0.129315 ± 0.008776` | `19.19 min` |
 | **Model 2: BiGAN** | `149.7580` | `3.4576 ± 0.3533` | `0.080072 ± 0.006579` | Not recorded |
-| **Model 3: Stable Diffusion (LoRA)** | Pending | Pending | Pending | 300 training steps recorded |
+| **Model 3: Stable Diffusion (new LoRA)** | `133.2947` | `5.5812 ± 0.5281` | `0.063361 ± 0.005528` | 150 steps |
 
 ---
 
@@ -88,7 +88,7 @@ The four new baselines use the same training/test split and metric implementatio
 | cGAN | `223.2598` | `3.1114 ± 0.2319` | `0.129315 ± 0.008776` | Grad-CAM |
 | BiGAN | `149.7580` | `3.4576 ± 0.3533` | `0.080072 ± 0.006579` | Encoder latent analysis |
 | DCGAN | `251.1043` | `2.7847 ± 0.2833` | `0.208715 ± 0.009670` | Latent interpolation |
-| Stable Diffusion + LoRA | Pending adapter evaluation | Pending | Pending | Prompt ablation |
+| Stable Diffusion + new LoRA | `133.2947` | `5.5812 ± 0.5281` | `0.063361 ± 0.005528` | Prompt ablation |
 
 **Bonus work already completed:** The RL latent policy was trained for 250 episodes
 and evaluated on 679 test logos. Its recorded FID is `207.1061` and KID is
@@ -99,9 +99,9 @@ discriminator is a fifth distinct XAI method and has a saved figure.
 
 ## 7. Discussion & Conclusion
 
-BiGAN has the lowest FID and KID of the six evaluated models. Its encoder still does not reliably reconstruct source logos or separate the seven categories. VAE is the strongest of the four new baselines by FID (227.6514); DCGAN has a higher Inception Score (2.7847) but worse FID (251.1043). PixelCNN and NADE are particularly limited by 16×16 binary training and nearest-neighbor upscaling; their weak image metrics should not be read as a comparison of equal image capacity. The original diffusion notebook records LoRA training and a prompt-ablation experiment, but its full test-set metrics are unavailable. The team's adapter ZIP is needed to run `notebooks/10_finish_diffusion.ipynb` and complete the seven-model numerical comparison.
+The new 150-step Stable Diffusion LoRA run has the lowest FID and KID of the seven evaluated models. Its prompt-ablation figure shows that changing words changes the generated geometry, but the intended lion is not clearly recognizable: the images contain repeated black-and-white fragments. A good FID therefore does not establish useful logo semantics. BiGAN's encoder does not reliably reconstruct source logos or separate the seven categories. VAE is the strongest of the four new baselines by FID (227.6514), although its samples are visibly blurred. DCGAN has a higher Inception Score (2.7847) but worse FID (251.1043); its samples have sharper shapes with visible noise. PixelCNN and NADE are particularly limited by 16×16 binary training and nearest-neighbor upscaling. The original team adapter remains unavailable, so its results cannot be substituted for the newly trained adapter. Its 300-step training record and the new 150-step run should be described separately.
 
-The four new notebook runs used the immutable Colab source revision `f5663a8` on a T4 GPU, with 679 real and 679 generated images each. Their JSON values were transcribed from completed Colab output. The browser downloads of checkpoints and figures could not be verified locally, so these artifacts are not yet included in the repository. They should not be treated as submitted evidence until retrieved from Colab or regenerated.
+The four new baseline notebook runs used Colab source revision `f5663a8`; the LoRA run used revision `b43ab19`. Each metric used 679 real and 679 generated images. VAE, DCGAN, and the new LoRA checkpoints were retrieved locally. Their saved XAI figures are in `report/figures/`. PixelCNN and NADE checkpoints/figures still need verified local copies.
 
 ## 8. References
 1. Dass, M., Rushton, P., & Deng, M. (2023). *Generating High-Quality Brand Logos using Stable Diffusion*. Stanford CS236.
